@@ -34,16 +34,34 @@ input,label{align-self:center;justify-self:stretch;min-width:0;height:39px;curso
 input{-webkit-appearance:none;appearance:none;opacity:0;z-index:1;width:auto;border:0;padding:0}
 
 header{position:relative;overflow:hidden;padding:clamp(19px,3.75vw,28px) var(--inset) clamp(22px,4.1vw,30px);background:var(--yellow);border-bottom:2px solid var(--ink)}
-h1{font-size:clamp(24px,8.3vw,56px);letter-spacing:-.059em;font-weight:900;line-height:.98;margin:clamp(16px,3.3vw,25px) 0 0}
-h1 span{display:block;letter-spacing:-.039em}
+h1{font-size:clamp(18px,7.23vw,52px);margin:clamp(16px,3.3vw,25px) 0 0;width:min(6.4em,51%)}
+h1 svg{display:block;width:100%;height:auto;fill:currentColor;stroke:currentColor;stroke-width:1px;stroke-linejoin:round}
+h1 text{font-size:50px;letter-spacing:-2.4px;font-weight:700}
 .tag{font:700 clamp(10px,1.9vw,14px)/1.2 "Courier New",monospace;letter-spacing:.06em}
 .tag b{display:inline-block;color:var(--ink);background:var(--paper);border:1.7px solid;border-radius:4px;padding:.33em .57em;transform:rotate(-4deg);margin-right:1.1em}
-.art{position:absolute;bottom:-1px;right:0;width:39%;height:auto}
-@keyframes search{0%,100%{transform:translate(0,0) rotate(0deg)}45%,60%{transform:translate(-9px,3px) rotate(-4deg)}}
-@keyframes glance{0%,100%{transform:translate(0,0)}45%,60%{transform:translate(-6px,3px)}}
-@keyframes blink{0%,75%,83%,100%{transform:scaleY(1)}78%,80%{transform:scaleY(.04)}}
-.glass{transform-origin:79px 187px;animation:search 2.4s ease-in-out 2}
-.iris{animation:glance 2.4s ease-in-out 2}.blink{transform-origin:177px 102px;animation:blink 2.4s ease-in-out 2}
+.partners{grid-area:hero / 1 / auto / -1;align-self:stretch;position:relative;pointer-events:none;overflow:hidden;margin-bottom:2px}
+.art{position:absolute;bottom:0;right:0;width:47.5%;height:100%}
+.case-solved{display:none}
+#center:checked~#park:checked~#station:checked~.partners .case-solved{display:inline}
+#center:checked~#park:checked~#station:checked~.partners .case-open{display:none}
+/* All motion and reactions are CSS-only for a sandboxed Stepik iframe. */
+@keyframes peek{0%,56%,100%{transform:translateX(0)}18%,39%{transform:translateX(5px)}}
+@keyframes inspect{0%,65%,100%{transform:rotate(0deg)}23%,44%{transform:rotate(-2.7deg)}}
+@keyframes tilt{0%,78%,100%{transform:rotate(0deg)}37%,55%{transform:rotate(3.4deg)}}
+@keyframes blink{0%,61%,70%,100%{transform:scaleY(1)}65%,66%{transform:scaleY(.04)}}
+@keyframes pant{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.78)}}
+@keyframes happy{0%,100%{transform:translateY(0) rotate(0)}36%{transform:translateY(-6px) rotate(-4deg)}69%{transform:translateY(1px) rotate(1deg)}}
+@keyframes pop{0%{transform:scale(.25);opacity:0}68%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.lens{transform-origin:16px 141px;animation:inspect 2.4s ease-in-out 2}
+.luna-eye{transform-origin:153px 77px;animation:blink 2.4s ease-in-out 2}
+.luna-eye .pupils,.luna-big-eye{animation:peek 2.4s ease-in-out 2}
+.mochi{transform-origin:275px 151px;animation:tilt 2.4s ease-in-out 2}
+.mochi-eyes{transform-origin:98px 73px;animation:blink 2.1s ease-in-out 2}
+.mochi-eyes .pupils{animation:peek 2.1s .34s ease-in-out 2}
+.tongue{transform-origin:99px 111px;animation:pant .6s ease-in-out 6}
+.cheer{transform-origin:105px 42px;animation:pop .48s ease-out}
+#center:checked~#park:checked~#station:checked~.partners .mochi{animation:happy .55s ease-in-out}
+#center:checked~#park:checked~#station:checked~.partners .tongue{animation:pant .32s ease-in-out 3}
 
 p{margin:0}.brief{font-size:clamp(15px,2.6vw,18px);line-height:1.38;padding:clamp(14px,2.65vw,21px) 0 12px;letter-spacing:-.01em;text-wrap:pretty}
 
@@ -151,7 +169,7 @@ tr>:first-child{width:49%}tr>:nth-child(2){width:18%}tr>:last-child{width:33%}
 }
 @media(max-width:380px){:root{--inset:13px}.filter label{font-size:12px}
 thead th{font-size:11px;letter-spacing:.02em}td,th{padding:0 4px}tbody tr{height:41px}
-tfoot{font-size:15px}.switch i{margin-right:7px}tr.empty,tbody tr:only-child:not(.empty){height:123px}tbody tr:first-child:nth-last-child(2),tbody tr:first-child:nth-last-child(2)~tr{height:61.5px}.rail{min-width:16px}h1{font-size:8.4vw}.tag{letter-spacing:0}.tag b{margin-right:.65em}
+tfoot{font-size:15px}.switch i{margin-right:7px}tr.empty,tbody tr:only-child:not(.empty){height:123px}tbody tr:first-child:nth-last-child(2),tbody tr:first-child:nth-last-child(2)~tr{height:61.5px}.rail{min-width:16px}h1{font-size:7.12vw}.tag{letter-spacing:0}.tag b{margin-right:.65em}
 }
 @media(max-width:314px){.rail{display:none}.filter i{margin-right:3px}.filter label{font-size:11px}table{font-size:13px}.switch{font-size:12px}.name{font-size:12px}.find{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -162,28 +180,12 @@ tfoot{font-size:15px}.switch i{margin-right:7px}tr.empty,tbody tr:only-child:not
 <main>
 <header>
 <div class="tag"><b>ДЕЛО № 01</b> СКД В 1С</div>
-<h1>Куда пропали<span>12&nbsp;000&nbsp;₽?</span></h1>
-<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 203" aria-hidden="true" fill="#1b1b19">
-<g transform="rotate(-8 157 130)">
-<path d="M65 221Q56 125 80 85L77 25Q79 11 91 18L130 49Q156 42 185 51L225 21Q239 12 239 29L232 88Q251 121 246 169L246 230Z"/>
-<path d="M90 41L93 69L110 56ZM224 43L204 60L221 70Z" fill="#fb985e"/>
-<g class="blink"><ellipse cx="183" cy="111" rx="24" ry="26" fill="#fffef9"/><g class="iris"><ellipse cx="176" cy="112" rx="12.4" ry="16.3"/><circle cx="172" cy="106" r="3.4" fill="#fffef9"/></g></g>
-<path d="M147 141Q146 137 151 137H160Q165 137 163 141L158 146Q155 149 152 146Z" fill="#ffda38"/>
-<g stroke="#fffef9" fill="none" stroke-width="3.3" stroke-linecap="round">
-<path d="M201 146L255 137M201 154L264 160M198 163L241 180"/>
-<path d="M155 149Q155 162 143 160M155 149Q155 162 167 160" stroke-width="2.3"/>
-</g></g>
-<g class="glass">
-<path d="M83 158L30 225" stroke="#ffda38" stroke-width="26" stroke-linecap="round"/>
-<path d="M83 158L30 225" stroke="#1b1b19" stroke-width="19" stroke-linecap="round"/>
-<circle cx="99" cy="119" r="58" stroke="#ffda38" stroke-width="3.5"/>
-<circle cx="99" cy="119" r="49.5" fill="#fffef9"/>
-<g class="iris"><ellipse cx="85" cy="118" rx="24.5" ry="29"/><circle cx="77" cy="106" r="7" fill="#fffef9"/></g>
-<path d="M101 81Q123 83 133 105" stroke="#ffcf24" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-</g>
-<path d="M42 71L25 57M56 55L47 35M32 90L10 87" stroke="#1b1b19" fill="none" stroke-linecap="round" stroke-width="5.5"/>
+<h1 aria-label="Куда пропали 12 000 ₽?">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" aria-hidden="true" focusable="false">
+<text x="0" y="39" textLength="315" lengthAdjust="spacingAndGlyphs">Куда пропали</text>
+<text x="0" y="91" textLength="218" lengthAdjust="spacingAndGlyphs">12&#160;000&#160;₽?</text>
 </svg>
-
+</h1>
 </header>
 <input type="checkbox" id="center" checked aria-label="Включить кофейню Центр">
 <input type="checkbox" id="park" checked aria-label="Включить кофейню Парк">
@@ -191,6 +193,135 @@ tfoot{font-size:15px}.switch i{margin-right:7px}tr.empty,tbody tr:only-child:not
 <input type="radio" id="shops" name="group" checked aria-label="Группировка по кофейням">
 <input type="radio" id="drinks" name="group" aria-label="Группировка по напиткам">
 <input type="checkbox" id="low" aria-label="Подсветить выручку ниже 18 000 рублей">
+<div class="partners" aria-hidden="true">
+<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -3 399 253" preserveAspectRatio="xMidYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Луна и Мочи ищут пропавшую выручку</title>
+<!-- Mochi -->
+<path d="M202 254Q195 200 226 143L319 125Q369 167 372 258" fill="#f7d9b3" stroke="#30262a" stroke-width="3.3"/>
+<path d="M234 169Q305 187 324 143L338 154Q317 188 255 187Z" fill="#dcb188"/>
+<path d="M316 178q-6 8-18 14m9 2-8 4" stroke="#c79a74" stroke-width="3.5"/>
+<path d="M340 185q6 7 7 16m-11-7 3 7" stroke="#fff3da" stroke-width="3"/>
+<g class="mochi">
+<g transform="translate(180 15) scale(.97) rotate(10 96 100)">
+<path d="M17 106C12 81 18 45 33 30Q58 2 100 4C141 4 174 25 179 72Q190 127 147 149C115 165 64 164 37 144Q21 131 17 106Z" fill="#f8dcb8" stroke="#2a2428" stroke-width="3.5"/>
+<path d="M18 79Q32 59 49 24L45 15Q21 30 18 79M148 32Q178 55 177 95Q187 52 153 20M22 111C36 141 60 149 91 149Q152 154 179 103C170 149 129 159 99 158Q34 159 22 111" fill="#e6bb92"/>
+<path d="M139 22Q152 16 158 35Q168 86 187 79Q191 78 195 61C201 49 202 41 194 34Q181 24 173 13Q155-5 137 12Q132 16 139 22Z" fill="#302a2b"/>
+<path d="M66 16Q55 1 41 8Q15 27 6 31C-5 38 2 52 6 61Q11 83 19 78Q33 75 40 43C44 28 43 11 58 14M140 16Q155 10 161 33Q165 57 174 70Q189 90 193 65C196 51 205 44 194 34Q177 22 172 14Q157-4 138 11Z" fill="#493b39" stroke="#2b2426" stroke-width="3.3"/>
+<path d="M17 52l-2 11m143-50q11 10 14 18m4-7 5 6" stroke="#72574c" stroke-width="3"/>
+<!-- Forehead, eyebrows and cheeks -->
+<path d="M76 21q11 6 14 21m7-29q6 6 4 18m18-10q-9 7-10 18M62 35q8 1 12 7m47 2q3-7 11-9" stroke="#ca9e79" stroke-width="3.6"/>
+<path d="M43 47q9-12 22-9m65-2q11-4 20 6" stroke="#34282b" stroke-width="5.3"/>
+<path d="M25 98l3 10m4-5 3 8m127 1 5-13m-11 13 2-5" stroke="#fff5dc" stroke-width="3.5"/>
+<g class="case-open">
+<path d="M38 59Q56 36 77 53Q90 62 85 78Q61 109 39 96Q25 83 38 59M110 76Q109 53 128 48C157 42 177 82 153 96Q133 107 110 76" fill="#76584a"/>
+<g class="mochi-eyes">
+<g fill="#fffdf7" stroke="#221e24" stroke-width="4">
+<ellipse cx="60" cy="74" rx="23" ry="24" transform="rotate(12 60 74)"/>
+<ellipse cx="136" cy="72" rx="23.4" ry="24" transform="rotate(-9 136 72)"/>
+</g>
+<g class="pupils" fill="#1b191e">
+<ellipse cx="55" cy="76" rx="17.2" ry="19.4"/><ellipse cx="131" cy="74" rx="17.4" ry="19.5"/>
+<path fill="#fffdf8" d="M63 61q7 3 2 10q-8 5-8-2q1-5 6-8M139 59q9 5 2 11q-6 4-7-1q-1-6 5-10"/>
+</g>
+</g></g>
+<g class="case-solved" stroke="#211d23">
+<path d="M35 78Q55 50 79 78M115 77Q137 49 159 75" stroke-width="7"/>
+<path d="M33 65q9-3 19 1m90-2q8-4 17-3" stroke-width="4"/>
+<path d="M35 91l-3 6m11-5-3 6m115-9-2 6m10-6-2 6" stroke="#f1835e" stroke-width="4"/>
+</g>
+<!-- Little pink tongue -->
+<path d="M96 72C72 72 61 89 51 103C28 136 65 142 84 143C116 149 160 139 145 107Q123 69 96 72Z" fill="#493b3b" stroke="#292128" stroke-width="3.1"/>
+<path d="M58 117Q76 132 99 111Q125 132 138 111Q131 147 99 145Q70 144 58 117Z" fill="#332c30"/>
+<g class="tongue">
+<path d="M86 120Q89 143 102 144C119 144 120 127 117 119L99 110Z" fill="#ff8055" stroke="#211c22" stroke-width="3.5"/>
+<path d="M101 118q4 6 3 13" stroke="#c5523e" stroke-width="3.1"/>
+</g>
+<path d="M98 94l1 16Q69 138 57 116M99 110Q129 132 139 111" stroke="#1b191f" stroke-width="4.6"/>
+<path d="M97 78C79 78 75 93 82 96Q86 99 89 95Q85 90 90 89Q93 101 98 102Q104 100 106 90Q110 89 107 95Q114 100 115 92C116 84 106 78 97 78Z" fill="#18161a"/>
+<path d="M92 83q5-2 10 0" stroke="#766764" stroke-width="2.8"/>
+<path d="M70 101h.2m8 5h.2m-11 3h.2m51-7h.1m9-5h.1m0 9h.1" stroke="#211b20" stroke-width="4.5"/>
+</g></g>
+<!-- Mochi's paw on the edge of the report -->
+<path d="M275 251Q272 229 291 223Q308 211 324 224Q343 224 345 251" fill="#f8dcb8" stroke="#34292a" stroke-width="3.5"/>
+<path d="M295 236q-3 3-3 15m28-15q4 4 4 14" stroke="#ab7b5d" stroke-width="3.3"/>
+<path d="M288 231l4-3m9-2 7-1m20 7 5 3" stroke="#fff8e9" stroke-width="3.4"/>
+<!-- Luna -->
+<path d="M29 256Q39 204 76 175L187 171Q229 190 250 255" fill="#222126" stroke="#17151b" stroke-width="4"/>
+<path d="M78 207Q173 238 202 193Q174 239 98 230Z" fill="#16151a"/>
+<path d="M203 216q-6 9-21 15m19-4-7 5m-66 10-15-5m109-14 4 6" stroke="#71686a" stroke-width="3.3"/>
+<g class="luna">
+<g transform="translate(9 63) rotate(-7 110 92)">
+<path d="M21 94Q25 47 44 30Q63 4 112 4Q190 3 197 88C210 145 161 165 108 164C53 165 11 142 21 94Z" fill="#211f26" stroke="#17151b" stroke-width="3.5"/>
+<path d="M64 20Q78 13 64 8Q44 0 29 17L6 35Q-3 45 3 58Q5 60 13 79C17 91 32 85 42 66Q51 53 52 41Z" fill="#2f2e34" stroke="#16151b" stroke-width="3"/>
+<path d="M152 21Q141 7 163 5Q177 4 195 23Q220 35 218 51Q211 64 208 73Q205 84 194 81Q180 75 173 50Q162 19 152 21Z" fill="#302f35" stroke="#17151c" stroke-width="3"/>
+<path d="M60 17C47 13 44 52 34 61M156 17Q165 14 173 40Q181 65 194 74" stroke="#736b6f" stroke-width="3.4"/>
+<path d="M93 34q8 7 10 15m4-24q-4 8 1 22m14-15q-7 6-8 16m-15 8-8 9m28-9q6 4 8 9" stroke="#655e64" stroke-width="3.3"/>
+<path d="M66 42Q62 33 58 35m-1 10-5-5m-2 9-4-3m99-6q2-7 5-7m2 9q3-6 7-6m0 9q4-5 6-4" stroke="#e8d4cb" stroke-width="3.9"/>
+<path fill="#49474e" d="M126 66C130 40 163 33 178 67Q191 103 151 104Q116 93 126 66Z"/>
+<path fill="#211e26" d="M133 65Q144 43 162 55Q185 65 169 88L130 90Z"/>
+<g class="case-open">
+<g class="luna-eye">
+<path d="M168 61q10 4 14-3m-11 11q11 4 16-3" stroke="#e5d1c6" stroke-width="4"/>
+<ellipse cx="153" cy="77" rx="24" ry="22.5" stroke="#131217" stroke-width="4" fill="#fffef9"/>
+<g class="pupils">
+<ellipse cx="147" cy="76" rx="17.3" ry="19" fill="#19181d"/>
+<circle cx="154" cy="67" r="4.6" fill="#fffef7"/>
+</g>
+</g>
+</g>
+<g class="case-solved">
+<path d="M133 79Q156 57 175 78Q181 79 185 74" stroke="#16151b" stroke-width="6.4"/>
+<path d="M167 70q5 0 10-6m-3 10q6 0 10-5" stroke="#f3d5c3" stroke-width="3.6"/>
+</g>
+<path d="M184 98q1 7-2 13m7-21 1 7" stroke="#dbc6bd" stroke-width="3.4"/>
+<path d="M178 119q-2 5-7 7m-15 15-8 3m-114-34 3 7" stroke="#84797a" stroke-width="3.2"/>
+<!-- Soft muzzle and nose -->
+<path d="M77 130Q109 170 144 128L126 93Z" fill="#38363e"/>
+<path d="M109 65Q130 64 151 93C180 126 147 156 125 134L110 117L94 135C72 156 39 128 67 92Q88 64 109 65Z" fill="#58555b" stroke="#18161e" stroke-width="2.6"/>
+<path class="case-open" d="M110 97L110 116Q106 116 94 134Q88 141 80 142M110 116Q114 117 125 134Q131 141 139 142" stroke="#19171c" stroke-width="3.4"/>
+<g class="case-solved">
+<path d="M110 97L110 114Q87 137 75 122M110 114Q137 135 146 119" stroke="#19171c" stroke-width="4"/>
+</g>
+<path d="M91 85C93 68 127 68 129 84Q131 94 123 93Q120 92 122 88Q117 85 118 92Q120 98 110 100Q100 99 102 92Q103 85 98 88Q100 94 95 93Q90 92 91 85Z" fill="#151419"/>
+<path d="M104 78q5-1 11 0" stroke="#908b90" stroke-width="3"/>
+<path d="M85 99h.1m6 7h.1m-14 1h.1m6 7h.1m51-16h.1m-6 7h.1m14 0h.1m-6 8h.1" stroke="#1b1920" stroke-width="4.3"/>
+<!-- Detective lens -->
+<g transform="translate(-8 -4)"><g class="lens">
+<path d="M37 101L-5 164" stroke="#151418" stroke-width="22"/>
+<path d="M37 101L-5 164" stroke="#704036" stroke-width="14"/>
+<path d="M32 110L-2 160" stroke="#ed7950" stroke-width="5"/>
+<path d="M34 107L29 114" stroke="#19181d" stroke-width="23" stroke-linecap="butt"/>
+<path d="M34 107L29 114" stroke="#f7bd4a" stroke-width="16" stroke-linecap="butt"/>
+<circle cx="63" cy="71" r="43.5" fill="#1d1c21" stroke="#ffda38" stroke-width="2.8"/>
+<circle cx="63" cy="71" r="36.8" fill="#56535a" stroke="#fef4de" stroke-width="1.7"/>
+<ellipse cx="63" cy="72" rx="31.6" ry="32" fill="#fffef9" stroke="#17161b" stroke-width="3.8"/>
+<g class="luna-big-eye">
+<ellipse cx="58" cy="73" rx="23.7" ry="26.3" fill="#17161c"/>
+<circle class="case-open" cx="67" cy="60" r="7" fill="#fffef8"/>
+<path class="case-solved" d="M64 47Q67 62 81 62Q67 65 64 78Q61 65 48 62Q61 60 64 47Z" fill="#ffdc3d"/>
+</g>
+<path d="M32 57q5-11 17-16m7-2 2-.5m30 55 4-5" stroke="#fff" stroke-width="4.5"/>
+</g></g>
+</g></g>
+<!-- Paw wrapped around the handle -->
+<path d="M14 257C2 247 2 230 13 221Q17 217 23 217Q33 208 43 214C54 217 57 225 51 232Q58 240 49 253" stroke="#16151b" fill="#2d2b32" stroke-width="3.5"/>
+<path d="M24 218q9-1 13 5m-24 2q7-4 15 3" stroke="#756b70" stroke-width="3.2"/>
+<path d="M20 240Q33 234 40 241" stroke="#16151b" stroke-width="3.4"/>
+<!-- Hand-drawn marks -->
+<g class="case-open">
+<path d="M33 63L22 53m25 3-3-18M21 78 8 74" stroke="#262329" stroke-width="5.5"/>
+<path d="M109 19q0 15 15 17-15 1-15 16-2-15-16-16 14-1 16-17Z" fill="#fffdf5"/>
+<path d="M144 13q-1 8-8 10 8 1 8 10 1-9 9-10-7-1-9-10Z" fill="#fffdf5"/>
+</g>
+<g class="case-solved">
+<g class="cheer">
+<path d="M117 51C107 44 79 34 88 19Q96 7 110 23C116-2 147 8 130 32Z" fill="#f76540" stroke="#241f25" stroke-width="3.5"/>
+<path d="M51 19q0 17 17 20-17 2-17 20-3-18-19-20 16-2 19-20ZM16 55q0 9 11 11-11 1-11 11-2-10-11-11 9-1 11-11Z" fill="#fff"/>
+<path d="M148 45l13-5m-15-9 7-8" stroke="#241f25" stroke-width="4.5"/>
+</g>
+</g>
+</svg>
+</div>
 <section class="work" aria-label="Настройки и отчёт">
 <p class="brief">По чекам сети «Три кота» за день вышло <strong>60&nbsp;000&nbsp;₽</strong>. Измените настройки отчёта, чтобы найти недостающую сумму.</p>
 <div class="row"><span class="name filter-name">Отбор по кофейням</span>
