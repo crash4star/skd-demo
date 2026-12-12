@@ -10,7 +10,29 @@
 :root{--ink:#1b1b19;--yellow:#ffda38;--paper:#fffef9;--rule:#deddd4;--inset:clamp(16px,4.6vw,35px)}
 html,body{padding:0;margin:0;background:#fff;color:var(--ink);font-family:Arial,"Helvetica Neue",sans-serif;font-size:16px}
 body{font-variant-numeric:tabular-nums;line-height:1.37}
-main{overflow:hidden;position:relative;max-width:735px;margin:0 auto;border:2px solid var(--ink);border-radius:19px;background:var(--paper);min-height:min(100vh,800px);display:flex;flex-direction:column}
+main{overflow:hidden;position:relative;max-width:735px;margin:0 auto;border:2px solid var(--ink);border-radius:19px;background:var(--paper);min-height:min(100vh,800px);
+  /* Each real control shares a grid cell with its visible label. */
+  display:grid;align-items:center;
+  grid-template-columns:var(--inset) minmax(0,1fr) repeat(6,min(10.4%,68px)) var(--inset);
+  grid-template-rows:[hero] max-content [brief] auto [filter-title filter] auto [group-title grouping] auto [result] auto [toggle] auto [status] max-content;
+}
+header{grid-area:hero / 1 / auto / -1}
+.work,.row,.group,.filter{display:contents}
+.brief{grid-area:brief / 2 / auto / -2}
+.filter-name{grid-area:filter-title / 2 / auto / 3}
+.group-name{grid-area:group-title / 2 / auto / 3}
+.results{grid-area:result / 2 / auto / -2}
+.find{grid-area:status / 1 / auto / -1}
+#center,[for=center]{grid-area:filter / 3 / auto / 5;margin:6px 4px 6px 0}
+#park,[for=park]{grid-area:filter / 5 / auto / 7;margin:6px 2px}
+#station,[for=station]{grid-area:filter / 7 / auto / 9;margin:6px 0 6px 4px}
+#shops,[for=shops]{grid-area:grouping / 3 / auto / 6;margin:9px 0 9px 3px}
+#drinks,[for=drinks]{grid-area:grouping / 6 / auto / 9;margin:9px 3px 9px 0}
+#low,[for=low]{grid-area:toggle / 2 / auto / -2;height:44px;width:min(100%,290px);justify-self:start;margin:0 0 12px}
+.group::before{content:"";grid-area:grouping / 3 / auto / 9;background:#ebebe5;border-radius:10px;height:45px}
+input,label{align-self:center;justify-self:stretch;min-width:0;height:39px;cursor:pointer;touch-action:manipulation}
+input{-webkit-appearance:none;appearance:none;opacity:0;z-index:1;width:auto;border:0;padding:0}
+
 header{position:relative;overflow:hidden;padding:clamp(19px,3.75vw,28px) var(--inset) clamp(22px,4.1vw,30px);background:var(--yellow);border-bottom:2px solid var(--ink)}
 h1{font-size:clamp(24px,8.3vw,56px);letter-spacing:-.059em;font-weight:900;line-height:.98;margin:clamp(16px,3.3vw,25px) 0 0}
 h1 span{display:block;letter-spacing:-.039em}
@@ -22,22 +44,19 @@ h1 span{display:block;letter-spacing:-.039em}
 @keyframes blink{0%,75%,83%,100%{transform:scaleY(1)}78%,80%{transform:scaleY(.04)}}
 .glass{transform-origin:79px 187px;animation:search 2.4s ease-in-out 2}
 .iris{animation:glance 2.4s ease-in-out 2}.blink{transform-origin:177px 102px;animation:blink 2.4s ease-in-out 2}
-.work{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--inset)}
+
 p{margin:0}.brief{font-size:clamp(15px,2.6vw,18px);line-height:1.38;padding:clamp(14px,2.65vw,21px) 0 12px;letter-spacing:-.01em;text-wrap:pretty}
-.row{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+
 .name{font-size:14px;font-weight:700;margin-right:10px}
-.group,.filter{display:flex;align-items:stretch;width:69%;max-width:408px}
-.group{padding:3px;background:#ebebe5;border-radius:10px}
-label{user-select:none;cursor:pointer;touch-action:manipulation}
-.group label,.filter label{display:flex;align-items:center;justify-content:center;font-size:clamp(13px,2.3vw,15px);font-weight:bold;min-height:39px;flex:1;border-radius:8px;white-space:nowrap;transition:background-color .16s,color .16s}
+label{user-select:none}
+.group label,.filter label{display:flex;align-items:center;justify-content:center;font-size:clamp(13px,2.3vw,15px);font-weight:bold;border-radius:8px;white-space:nowrap;transition:background-color .16s,color .16s}
 .group label{color:#50514a}
-.group label:hover{background:#f6f6ee}
+#shops:hover~.work [for=shops],#drinks:hover~.work [for=drinks]{background:#f6f6ee}
 .filter label{border:1px solid #c4c3ba;background:#fff;font-weight:500}
-.filter label+label{margin-left:6px}
-.filter label:hover{border-color:#191918}
+#center:hover~.work [for=center],#park:hover~.work [for=park],#station:hover~.work [for=station]{border-color:#191918}
 .filter i{width:16px;height:16px;border:1.5px solid #898980;border-radius:4px;background:#fff;display:block;margin-right:7px;position:relative}
 .filter i:after{content:"";position:absolute;top:1px;left:4px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);opacity:0}
-input{width:1px;height:1px;position:absolute;opacity:0;clip-path:inset(50%);margin:0}
+
 #center:checked~.work [for=center],#park:checked~.work [for=park],#station:checked~.work [for=station]{background:#fff6c8;border-color:#cfb327}
 #center:checked~.work [for=center] i,#park:checked~.work [for=park] i,#station:checked~.work [for=station] i{background:var(--ink);border-color:var(--ink)}
 #center:checked~.work [for=center] i:after,#park:checked~.work [for=park] i:after,#station:checked~.work [for=station] i:after{opacity:1}
@@ -45,31 +64,43 @@ input{width:1px;height:1px;position:absolute;opacity:0;clip-path:inset(50%);marg
 #center:focus~.work [for=center],#park:focus~.work [for=park],#station:focus~.work [for=station],#shops:focus~.work [for=shops],#drinks:focus~.work [for=drinks],#low:focus~.work [for=low]{outline:3px solid #365de0;outline-offset:2px}
 input:focus:not(:focus-visible)~.work label{outline:none!important}
 .results{margin-top:10px}
-.sheet,.bydrink,.byshop,.findings,.explainDrink,.explainShop{display:none}
+.sheet,.bydrink,.byshop{display:none}
+/* Account for the longest hint without moving the controls when the hint changes. */
+.find{display:grid}
+.findings{grid-area:1 / 1;visibility:hidden;display:grid;align-content:start}
+.explainDrink,.explainShop{grid-area:2 / 1;visibility:hidden}
 #shops:checked~.work .byshop,#drinks:checked~.work .bydrink{display:table}
-#shops:checked~.find .explainShop,#drinks:checked~.find .explainDrink{display:block}
-#center:not(:checked)~#park:not(:checked)~#station:not(:checked)~.work .case0,#center:not(:checked)~#park:not(:checked)~#station:not(:checked)~.find .case0{display:block}
+#shops:checked~.find .explainShop,#drinks:checked~.find .explainDrink{visibility:inherit}
+#center:not(:checked)~#park:not(:checked)~#station:not(:checked)~.work .case0{display:block}
+#center:not(:checked)~#park:not(:checked)~#station:not(:checked)~.find .case0{visibility:visible}
 #center:not(:checked)~#park:not(:checked)~#station:not(:checked)~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · нет строк"}
 #center:not(:checked)~#park:not(:checked)~#station:not(:checked)~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · нет строк"}
-#center:checked~#park:not(:checked)~#station:not(:checked)~.work .case1,#center:checked~#park:not(:checked)~#station:not(:checked)~.find .case1{display:block}
+#center:checked~#park:not(:checked)~#station:not(:checked)~.work .case1{display:block}
+#center:checked~#park:not(:checked)~#station:not(:checked)~.find .case1{visibility:visible}
 #center:checked~#park:not(:checked)~#station:not(:checked)~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · нет строк"}
 #center:checked~#park:not(:checked)~#station:not(:checked)~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 3 строки"}
-#center:not(:checked)~#park:checked~#station:not(:checked)~.work .case2,#center:not(:checked)~#park:checked~#station:not(:checked)~.find .case2{display:block}
+#center:not(:checked)~#park:checked~#station:not(:checked)~.work .case2{display:block}
+#center:not(:checked)~#park:checked~#station:not(:checked)~.find .case2{visibility:visible}
 #center:not(:checked)~#park:checked~#station:not(:checked)~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · нет строк"}
 #center:not(:checked)~#park:checked~#station:not(:checked)~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 3 строки"}
-#center:checked~#park:checked~#station:not(:checked)~.work .case3,#center:checked~#park:checked~#station:not(:checked)~.find .case3{display:block}
+#center:checked~#park:checked~#station:not(:checked)~.work .case3{display:block}
+#center:checked~#park:checked~#station:not(:checked)~.find .case3{visibility:visible}
 #center:checked~#park:checked~#station:not(:checked)~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · нет строк"}
 #center:checked~#park:checked~#station:not(:checked)~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 2 строки"}
-#center:not(:checked)~#park:not(:checked)~#station:checked~.work .case4,#center:not(:checked)~#park:not(:checked)~#station:checked~.find .case4{display:block}
+#center:not(:checked)~#park:not(:checked)~#station:checked~.work .case4{display:block}
+#center:not(:checked)~#park:not(:checked)~#station:checked~.find .case4{visibility:visible}
 #center:not(:checked)~#park:not(:checked)~#station:checked~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 1 строка"}
 #center:not(:checked)~#park:not(:checked)~#station:checked~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 3 строки"}
-#center:checked~#park:not(:checked)~#station:checked~.work .case5,#center:checked~#park:not(:checked)~#station:checked~.find .case5{display:block}
+#center:checked~#park:not(:checked)~#station:checked~.work .case5{display:block}
+#center:checked~#park:not(:checked)~#station:checked~.find .case5{visibility:visible}
 #center:checked~#park:not(:checked)~#station:checked~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 1 строка"}
 #center:checked~#park:not(:checked)~#station:checked~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 3 строки"}
-#center:not(:checked)~#park:checked~#station:checked~.work .case6,#center:not(:checked)~#park:checked~#station:checked~.find .case6{display:block}
+#center:not(:checked)~#park:checked~#station:checked~.work .case6{display:block}
+#center:not(:checked)~#park:checked~#station:checked~.find .case6{visibility:visible}
 #center:not(:checked)~#park:checked~#station:checked~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 1 строка"}
 #center:not(:checked)~#park:checked~#station:checked~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 3 строки"}
-#center:checked~#park:checked~#station:checked~.work .case7,#center:checked~#park:checked~#station:checked~.find .case7{display:block}
+#center:checked~#park:checked~#station:checked~.work .case7{display:block}
+#center:checked~#park:checked~#station:checked~.find .case7{visibility:visible}
 #center:checked~#park:checked~#station:checked~#shops:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 1 строка"}
 #center:checked~#park:checked~#station:checked~#drinks:checked~#low:checked~.work .switch:after{content:"Ниже 18 000 ₽ · 1 строка"}
 table{font-size:clamp(14px,2.45vw,17px);border-collapse:collapse;table-layout:fixed;width:100%;text-align:right}
@@ -80,7 +111,8 @@ tr>:last-child{width:31%}
 thead th{color:#6a6a62;font:700 12px/1.25 "Courier New",monospace;text-transform:uppercase;letter-spacing:.07em;height:32px;border-bottom:1px solid #bbbcb2}
 tbody tr{height:44px;border-bottom:1px solid var(--rule)}
 tbody tr:first-child:nth-last-child(2),tbody tr:first-child:nth-last-child(2)~tr{height:66px}
-tbody tr:only-child:not(.empty){height:78px}
+/* Reserve the same space for all report states, including single-row results. */
+tbody tr:only-child:not(.empty){height:132px}
 tbody th{font-weight:500}.item{display:flex;align-items:center;justify-content:space-between}
 tbody th .title{min-width:5.8em}
 .rail{display:block;width:100%;height:10px;background:#efeee8;border-radius:3px;overflow:hidden}
@@ -95,7 +127,7 @@ tr.empty{height:132px}tr.empty td{font-size:15px;text-align:center;font-weight:4
 #low:checked~.work tr.small .fill{background:#e55e32}
 #low:checked~.work tr.small .rail{background:#f4c5b2}
 #low:checked~.work tr.small td:last-child:before{content:"↓";margin-right:4px}
-.switch{display:flex;align-items:center;font-size:14px;min-height:44px;padding:4px 0;align-self:flex-start;margin-bottom:12px;border-radius:6px}
+.switch{display:flex;align-items:center;font-size:14px;padding:4px 0;border-radius:6px}
 .switch i{display:block;width:38px;height:22px;border-radius:20px;background:#cccfc7;padding:3px;margin-right:10px;flex-shrink:0;transition:background-color .18s}
 .switch i:before{display:block;content:"";border-radius:50%;width:16px;height:16px;background:white;box-shadow:0 1px 3px #0003;transition:transform .18s}
 #low:checked~.work .switch i{background:#21241f}#low:checked~.work .switch i:before{transform:translateX(16px);background:var(--yellow)}
@@ -104,17 +136,22 @@ tr.empty{height:132px}tr.empty td{font-size:15px;text-align:center;font-weight:4
 .findings b{display:block;font-size:clamp(17px,3vw,21px);line-height:1.2;margin-bottom:4px;letter-spacing:-.025em}
 #center:checked~#park:checked~#station:checked~.find{background:#d9f3d9;color:#123f27}
 @media(max-width:535px){
-.row{display:block;padding:4px 0 6px}.name{display:block;margin:0 0 5px;font-size:13px}
-.group,.filter{width:100%;max-width:none}.brief{padding:13px 0 9px}
+main{
+  grid-template-columns:var(--inset) 0 repeat(6,minmax(0,1fr)) var(--inset);
+  grid-template-rows:[hero] max-content [brief] auto [filter-title] max-content [filter] auto [group-title] max-content [grouping] auto [result] auto [toggle] auto [status] max-content;
+}
+.name{grid-column:2 / -2;margin:4px 0 0;font-size:13px}
+.brief{padding:13px 0 9px}
+#low,[for=low]{margin-bottom:8px}
 td,th{padding:0 6px}.results{margin-top:6px}
-.group label,.filter label{min-height:38px}.filter i{margin-right:5px}
-tbody th .title{min-width:5.15em}.switch{font-size:13px;margin-bottom:8px}
+.filter i{margin-right:5px}
+tbody th .title{min-width:5.15em}.switch{font-size:13px}
 .find{padding:13px var(--inset);font-size:14px}.rail{height:8px}
 tr>:first-child{width:49%}tr>:nth-child(2){width:18%}tr>:last-child{width:33%}
 }
-@media(max-width:380px){:root{--inset:13px}.filter label+label{margin-left:4px}.filter label{font-size:12px}
+@media(max-width:380px){:root{--inset:13px}.filter label{font-size:12px}
 thead th{font-size:11px;letter-spacing:.02em}td,th{padding:0 4px}tbody tr{height:41px}
-tfoot{font-size:15px}.switch i{margin-right:7px}tr.empty{height:123px}tbody tr:first-child:nth-last-child(2),tbody tr:first-child:nth-last-child(2)~tr{height:61px}.rail{min-width:16px}h1{font-size:8.4vw}.tag{letter-spacing:0}.tag b{margin-right:.65em}
+tfoot{font-size:15px}.switch i{margin-right:7px}tr.empty,tbody tr:only-child:not(.empty){height:123px}tbody tr:first-child:nth-last-child(2),tbody tr:first-child:nth-last-child(2)~tr{height:61.5px}.rail{min-width:16px}h1{font-size:8.4vw}.tag{letter-spacing:0}.tag b{margin-right:.65em}
 }
 @media(max-width:314px){.rail{display:none}.filter i{margin-right:3px}.filter label{font-size:11px}table{font-size:13px}.switch{font-size:12px}.name{font-size:12px}.find{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -156,9 +193,9 @@ tfoot{font-size:15px}.switch i{margin-right:7px}tr.empty{height:123px}tbody tr:f
 <input type="checkbox" id="low" aria-label="Подсветить выручку ниже 18 000 рублей">
 <section class="work" aria-label="Настройки и отчёт">
 <p class="brief">По чекам сети «Три кота» за день вышло <strong>60&nbsp;000&nbsp;₽</strong>. Измените настройки отчёта, чтобы найти недостающую сумму.</p>
-<div class="row"><span class="name">Отбор по кофейням</span>
+<div class="row"><span class="name filter-name">Отбор по кофейням</span>
 <div class="filter"><label for="center"><i aria-hidden="true"></i>Центр</label><label for="park"><i aria-hidden="true"></i>Парк</label><label for="station"><i aria-hidden="true"></i>Вокзал</label></div></div>
-<div class="row"><span class="name">Группировка</span>
+<div class="row"><span class="name group-name">Группировка</span>
 <div class="group"><label for="shops">По кофейням</label><label for="drinks">По напиткам</label></div></div>
 <div class="results" aria-live="polite" aria-atomic="true"><div class="sheet case0"><table class="byshop"><thead><tr><th scope="col">Кофейня</th><th scope="col">Чашек</th><th scope="col">Выручка</th></tr></thead><tbody><tr class="empty"><td colspan="3">Выберите хотя бы одну кофейню.</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>0</td><td>0&nbsp;₽</td></tr></tfoot></table><table class="bydrink"><thead><tr><th scope="col">Напиток</th><th scope="col">Чашек</th><th scope="col">Выручка</th></tr></thead><tbody><tr class="empty"><td colspan="3">Выберите хотя бы одну кофейню.</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>0</td><td>0&nbsp;₽</td></tr></tfoot></table></div>
 <div class="sheet case1"><table class="byshop"><thead><tr><th scope="col">Кофейня</th><th scope="col">Чашек</th><th scope="col">Выручка</th></tr></thead><tbody><tr><th scope="row"><div class="item"><span class="title">Центр</span><span aria-hidden="true" class="rail"><span class="fill" style="--n:100.00%"></span></span></div></th><td>104</td><td>28&nbsp;000&nbsp;₽</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>104</td><td>28&nbsp;000&nbsp;₽</td></tr></tfoot></table><table class="bydrink"><thead><tr><th scope="col">Напиток</th><th scope="col">Чашек</th><th scope="col">Выручка</th></tr></thead><tbody><tr class="small"><th scope="row"><div class="item"><span class="title">Эспрессо</span><span aria-hidden="true" class="rail"><span class="fill" style="--n:35.71%"></span></span></div></th><td>50</td><td>10&nbsp;000&nbsp;₽</td></tr><tr class="small"><th scope="row"><div class="item"><span class="title">Капучино</span><span aria-hidden="true" class="rail"><span class="fill" style="--n:38.57%"></span></span></div></th><td>36</td><td>10&nbsp;800&nbsp;₽</td></tr><tr class="small"><th scope="row"><div class="item"><span class="title">Латте</span><span aria-hidden="true" class="rail"><span class="fill" style="--n:25.71%"></span></span></div></th><td>18</td><td>7&nbsp;200&nbsp;₽</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>104</td><td>28&nbsp;000&nbsp;₽</td></tr></tfoot></table></div>
