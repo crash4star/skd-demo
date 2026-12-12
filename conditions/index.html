@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 :root{--ink:#1e1d24;--paper:#fffef9;--lav:#d2caff;--sun:#ffda38;--rule:#d8d5d0;--pad:clamp(12px,4.2vw,30px);--step:clamp(36px,10.8vw,44px);--g:clamp(4px,1.2vw,8px)}
 html,body{margin:0;padding:0;color:var(--ink);font:16px/1.36 Arial,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
-main{display:grid;margin:0 auto;max-width:748px;background:var(--paper);border:2px solid var(--ink);border-radius:19px;overflow:hidden;position:relative;min-height:min(780px,100vh);align-items:center;
+main{display:grid;width:100%;background:var(--paper);border:2px solid var(--ink);border-radius:19px;overflow:hidden;position:relative;min-height:min(780px,100vh);align-items:center;
 grid-template-columns:var(--pad) repeat(12,minmax(0,1fr)) var(--pad);
 grid-template-rows:[hero] max-content [title price] auto [swap] auto [body] 1fr [nav] auto}
 header,.partners{grid-area:hero / 1 / auto / -1}
