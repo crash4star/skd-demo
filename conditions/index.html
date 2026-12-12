@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Какая будет скидка? · Если, ИначеЕсли, Иначе · 1С Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1e1d24;--paper:#fffef9;--lav:#d2caff;--sun:#ffda38;--rule:#d8d5d0;--pad:clamp(12px,4.2vw,30px);--step:clamp(36px,10.8vw,44px);--g:clamp(4px,1.2vw,8px)}
+html,body{margin:0;padding:0;color:var(--ink);font:16px/1.36 Arial,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+main{display:grid;margin:0 auto;max-width:748px;background:var(--paper);border:2px solid var(--ink);border-radius:19px;overflow:hidden;position:relative;min-height:min(780px,100vh);align-items:center;
+grid-template-columns:var(--pad) repeat(12,minmax(0,1fr)) var(--pad);
+grid-template-rows:[hero] max-content [title price] auto [swap] auto [body] 1fr [nav] auto}
+header,.partners{grid-area:hero / 1 / auto / -1}
+header{background:var(--lav);padding:clamp(14px,2.5vw,17px) var(--pad) clamp(16px,3vw,20px);border-bottom:2px solid}
+.tag{font:700 clamp(10px,1.95vw,13px)/1.15 "Courier New",monospace;letter-spacing:.07em}
+.tag b{border:1.6px solid;display:inline-block;background:#fffef9;border-radius:4px;padding:.26em .54em;transform:rotate(-4deg);margin-right:.9em}
+h1{font-size:clamp(21px,7.2vw,47px);margin:clamp(9px,1.7vw,12px) 0 0;width:min(6.04em,51%)}
+h1 svg{display:block;fill:currentColor;stroke:currentColor;stroke-width:1.3px;stroke-linejoin:round;width:100%;height:auto}
+h1 text{font-size:50px;font-weight:700;letter-spacing:-2.1px}
+.partners{align-self:stretch;pointer-events:none;position:relative;overflow:hidden;margin-bottom:2px}
+.art{position:absolute;bottom:0;right:1%;width:46%;height:100%}
+input,label{height:44px;min-width:0;cursor:pointer;touch-action:manipulation;padding:0;margin:0;align-self:center}
+input{-webkit-appearance:none;appearance:none;border:0;opacity:0;z-index:1;width:auto;justify-self:stretch}
+label{display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;font-weight:700;border-radius:9px}
+.title{grid-area:title / 2 / auto / 5;font-weight:bold;font-size:clamp(14px,2.55vw,17px);margin-top:17px}
+#p999,[for=p999]{grid-area:price / 5 / auto / 8;margin-right:5px}
+#p1000,[for=p1000]{grid-area:price / 8 / auto / 11;margin-inline:3px}
+#p2000,[for=p2000]{grid-area:price / 11 / auto / 14;margin-left:5px}
+input[name=price],.price{margin-top:17px;height:41px}
+.price{font-size:clamp(14px,2.55vw,17px);background:#fff;border:1px solid #bbb9b2;transition:background-color .15s,color .15s}
+#p999:hover~[for=p999],#p1000:hover~[for=p1000],#p2000:hover~[for=p2000]{border-color:var(--ink)}
+#p999:checked~[for=p999],#p1000:checked~[for=p1000],#p2000:checked~[for=p2000]{color:white;background:var(--ink);border-color:var(--ink)}
+#swap,.toggle{grid-area:swap / 2 / auto / -2;justify-self:start;justify-content:flex-start;width:min(100%,280px);margin:4px 0 7px;font-weight:400;font-size:clamp(14px,2.3vw,16px)}
+.toggle span{width:38px;height:22px;background:#c5c4bf;border-radius:20px;padding:3px;margin-right:10px;flex:none}
+.toggle span:before{content:"";display:block;border-radius:50%;width:16px;height:16px;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s}
+#swap:checked~.toggle span{background:var(--ink)}
+#swap:checked~.toggle span:before{background:var(--sun);transform:translateX(16px)}
+.program{grid-area:body / 2 / auto / -2;align-self:stretch;display:grid;min-width:0}
+.scenario{display:none;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;row-gap:clamp(11px,2.4vw,17px)}
+.editor{background:#fff;border:1px solid #b7b6b0;border-radius:12px;padding:8px 0;overflow:hidden;display:grid;grid-template-rows:repeat(9,minmax(27px,1fr));font-size:clamp(10px,3.25vw,17px)}
+.line{display:flex;align-items:center;min-width:0;position:relative;color:#163b91}
+.line:before{content:attr(data-n);align-self:stretch;padding:0 .88em;min-width:2.5em;color:#77757c;background:#f8f8f7;border-right:1px solid #efeeed;display:grid;place-items:center;font:normal .92em/1 "Courier New",monospace;margin-right:.94em}
+code{font:500 1em/1.1 Consolas,"Liberation Mono","Courier New",monospace;white-space:pre}
+code b,code i{font-style:normal;font-weight:600;color:#b02a3e}code u{text-decoration:none;color:#493492}code .str{color:#116036}
+.flag,.out{display:none;align-items:center;justify-content:center;margin:0 .8em 0 auto;font:bold clamp(11px,2vw,13px)/1 Arial,sans-serif;padding:.34em .65em;border-radius:5px;white-space:nowrap}
+.true .flag{color:#145637;background:#cdefd9}.false .flag{color:#993123;background:#ffe1d6}.skip .flag{color:#514f57;background:#eeeef0}.out{background:#202025;color:#fff}
+#s1:checked~.program .l1,#s2:checked~.program .l2,#s3:checked~.program .chosen,#s4:checked~.program .l9{background:#fff3ad;box-shadow:inset 4px 0 #dbb300}
+#s1:checked~.program .l1:before,#s2:checked~.program .l2:before,#s3:checked~.program .chosen:before,#s4:checked~.program .l9:before{background:var(--sun);color:var(--ink);font-weight:bold}
+#s3:checked~.program .true,#s4:checked~.program .true,#s3:checked~.program .fallback,#s4:checked~.program .fallback,#s4:checked~.program .chosen{background:#e6f7e9}
+#s3:checked~.program .unused code,#s4:checked~.program .unused code{opacity:.63}
+#s2:checked~.program .l2 .flag,#s3:checked~.program .flag,#s4:checked~.program .flag,#s4:checked~.program .out{display:inline-flex;animation:reveal .25s ease-out both}
+.note{display:none;border-radius:12px;border:1px solid #d8d3eb;min-height:114px;background:#f1efff;padding:15px 18px;font-size:clamp(14px,2.4vw,16px);line-height:1.35}
+.note strong{font-size:clamp(16px,2.9vw,20px);line-height:1.15;letter-spacing:-.022em;display:block}
+.note p{margin:6px 0 0}
+.n4{background:#dbf6df;border-color:#b1dab8;color:#15442b}
+.n4.warn{background:#ffedcc;border-color:#f5cf7a;color:#592f19}
+#s1:checked~.program .n1,#s2:checked~.program .n2,#s3:checked~.program .n3,#s4:checked~.program .n4{display:block}
+.note p,.note strong{animation:reveal .21s ease-out both}
+@keyframes reveal{from{transform:translateY(3px);opacity:.15}to{transform:translateY(0);opacity:1}}
+input[name=step],.tick,.next{grid-area:nav / 2 / auto / -2;margin-top:16px;margin-bottom:19px}
+input[name=step],.tick{width:var(--step);height:var(--step);justify-self:start;margin-left:calc((var(--step) + var(--g))*var(--n))}
+#s1,.tick[for=s1]{--n:0}#s2,.tick[for=s2]{--n:1}#s3,.tick[for=s3]{--n:2}#s4,.tick[for=s4]{--n:3}
+.tick{background:#fff;border:1px solid #c4c3be;color:#5e5d64}
+#s1:checked~.tick[for=s1],#s2:checked~.tick[for=s2],#s3:checked~.tick[for=s3],#s4:checked~.tick[for=s4]{color:#fff;background:var(--ink);border-color:var(--ink)}
+.next{display:none;margin-left:calc(4 * (var(--step) + var(--g)) + 8px);justify-self:end;width:min(48%,270px);max-width:calc(100% - 4 * (var(--step) + var(--g)) - 8px);background:var(--sun);border:1.6px solid var(--ink);font-size:clamp(14px,2.6vw,17px);gap:.65em}
+.next span{font:700 1.3em/1 Arial,sans-serif;margin-left:.25em}
+.next:hover{background:#ffcf1d}.next:active{transform:translateY(1px)}
+#s1:checked~.next[for=s2],#s2:checked~.next[for=s3],#s3:checked~.next[for=s4],#s4:checked~.next[for=s1]{display:flex}
+#s1:focus~.tick[for=s1],#s2:focus~.tick[for=s2],#s3:focus~.tick[for=s3],#s4:focus~.tick[for=s4],#p999:focus~[for=p999],#p1000:focus~[for=p1000],#p2000:focus~[for=p2000],#swap:focus~.toggle{outline:3px solid #374eb9;outline-offset:2px}
+input:focus:not(:focus-visible)~label{outline:none!important}
+@media(max-width:535px){
+ main{grid-template-rows:[hero] max-content [title] auto [price] auto [swap] auto [body] 1fr [nav] auto}
+ .title{grid-column:2/-2;margin-top:13px}
+ #p999,[for=p999]{grid-column:2/6;margin-right:4px}
+ #p1000,[for=p1000]{grid-column:6/10;margin-inline:2px}
+ #p2000,[for=p2000]{grid-column:10/14;margin-left:4px}
+ input[name=price],.price{margin-top:7px}
+ #swap,.toggle{margin:2px 0 4px}
+ .line:before{min-width:2em;padding:0 .55em;margin-right:.65em}
+ .note{padding:13px;min-height:116px}
+ .next{gap:.15em}
+ input[name=step],.tick,.next{margin-top:13px;margin-bottom:15px}
+ .next{margin-left:calc(4 * (var(--step) + var(--g)) + 3px);max-width:calc(100% - 4 * (var(--step) + var(--g)) - 3px)}
+}
+@media(max-width:425px){
+ .flag{font-size:0;margin-right:6px;width:20px;height:20px;border-radius:50%;padding:0}
+ .flag:before{content:attr(data-short);font-size:14px}
+ .out{font-size:11px}
+ .editor{font-size:clamp(10px,3.9vw,16px)}
+}
+@media(max-width:335px){
+ :root{--step:32px}
+ .note{padding:11px;min-height:130px}
+ .next{font-size:13px}
+ .editor{font-size:3.9vw}
+ .tag{letter-spacing:.02em}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.case-solved{display:none}
+#s4:checked~.partners .case-solved{display:inline}
+#s4:checked~.partners .case-open{display:none}
+/* All motion and reactions are CSS-only for a sandboxed Stepik iframe. */
+@keyframes peek{0%,56%,100%{transform:translateX(0)}18%,39%{transform:translateX(5px)}}
+
+@keyframes tilt{0%,78%,100%{transform:rotate(0deg)}37%,55%{transform:rotate(3.4deg)}}
+@keyframes blink{0%,61%,70%,100%{transform:scaleY(1)}65%,66%{transform:scaleY(.04)}}
+@keyframes pant{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.78)}}
+@keyframes happy{0%,100%{transform:translateY(0) rotate(0)}36%{transform:translateY(-6px) rotate(-4deg)}69%{transform:translateY(1px) rotate(1deg)}}
+@keyframes pop{0%{transform:scale(.25);opacity:0}68%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+
+.luna-eye{transform-origin:153px 77px;animation:blink 2.4s ease-in-out 2}
+.luna-eye .pupils{animation:peek 2.4s ease-in-out 2}
+.mochi{transform-origin:275px 151px;animation:tilt 2.4s ease-in-out 2}
+.mochi-eyes{transform-origin:98px 73px;animation:blink 2.1s ease-in-out 2}
+.mochi-eyes .pupils{animation:peek 2.1s .34s ease-in-out 2}
+.tongue{transform-origin:99px 111px;animation:pant .6s ease-in-out 6}
+.cheer{transform-origin:105px 42px;animation:pop .48s ease-out}
+#s4:checked~.partners .mochi{animation:happy .55s ease-in-out}
+#s4:checked~.partners .tongue{animation:pant .32s ease-in-out 3}
+
+#p999:checked~#swap:not(:checked)~.program .amount999order0{display:grid}
+#p999:checked~#swap:checked~.program .amount999order1{display:grid}
+#p1000:checked~#swap:not(:checked)~.program .amount1000order0{display:grid}
+#p1000:checked~#swap:checked~.program .amount1000order1{display:grid}
+#p2000:checked~#swap:not(:checked)~.program .amount2000order0{display:grid}
+#p2000:checked~#swap:checked~.program .amount2000order1{display:grid}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="tag"><b>1С LAB</b> УСЛОВИЯ</div>
+<h1 aria-label="Какая будет скидка?">
+<svg viewBox="0 0 302 101" aria-hidden="true" focusable="false"><text x="0" y="38" textLength="293" lengthAdjust="spacingAndGlyphs">Какая будет</text><text x="0" y="89" textLength="188" lengthAdjust="spacingAndGlyphs">скидка?</text></svg>
+</h1>
+</header>
+<!-- The native fields and their painted labels occupy the same grid cells. -->
+<input type="radio" id="p999" name="price" aria-label="Чек на 999 рублей">
+<input type="radio" id="p1000" name="price" aria-label="Чек на 1 000 рублей" checked>
+<input type="radio" id="p2000" name="price" aria-label="Чек на 2 000 рублей">
+<input type="checkbox" id="swap" aria-label="Поменять условия местами">
+<input type="radio" id="s1" name="step" aria-label="Шаг 1 из 4. Установить сумму" checked>
+<input type="radio" id="s2" name="step" aria-label="Шаг 2 из 4. Проверить Если">
+<input type="radio" id="s3" name="step" aria-label="Шаг 3 из 4. Выбрать ветку">
+<input type="radio" id="s4" name="step" aria-label="Шаг 4 из 4. Показать результат">
+<div class="partners" aria-hidden="true">
+<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -3 399 253" preserveAspectRatio="xMidYMax meet" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Луна и Мочи со стаканчиком кофе</title>
+<!-- Mochi -->
+<path d="M202 254Q195 200 226 143L319 125Q369 167 372 258" fill="#f7d9b3" stroke="#30262a" stroke-width="3.3"/>
+<path d="M234 169Q305 187 324 143L338 154Q317 188 255 187Z" fill="#dcb188"/>
+<path d="M316 178q-6 8-18 14m9 2-8 4" stroke="#c79a74" stroke-width="3.5"/>
+<path d="M340 185q6 7 7 16m-11-7 3 7" stroke="#fff3da" stroke-width="3"/>
+<g class="mochi">
+<g transform="translate(180 15) scale(.97) rotate(10 96 100)">
+<path d="M17 106C12 81 18 45 33 30Q58 2 100 4C141 4 174 25 179 72Q190 127 147 149C115 165 64 164 37 144Q21 131 17 106Z" fill="#f8dcb8" stroke="#2a2428" stroke-width="3.5"/>
+<path d="M18 79Q32 59 49 24L45 15Q21 30 18 79M148 32Q178 55 177 95Q187 52 153 20M22 111C36 141 60 149 91 149Q152 154 179 103C170 149 129 159 99 158Q34 159 22 111" fill="#e6bb92"/>
+<path d="M139 22Q152 16 158 35Q168 86 187 79Q191 78 195 61C201 49 202 41 194 34Q181 24 173 13Q155-5 137 12Q132 16 139 22Z" fill="#302a2b"/>
+<path d="M66 16Q55 1 41 8Q15 27 6 31C-5 38 2 52 6 61Q11 83 19 78Q33 75 40 43C44 28 43 11 58 14M140 16Q155 10 161 33Q165 57 174 70Q189 90 193 65C196 51 205 44 194 34Q177 22 172 14Q157-4 138 11Z" fill="#493b39" stroke="#2b2426" stroke-width="3.3"/>
+<path d="M17 52l-2 11m143-50q11 10 14 18m4-7 5 6" stroke="#72574c" stroke-width="3"/>
+<!-- Forehead, eyebrows and cheeks -->
+<path d="M76 21q11 6 14 21m7-29q6 6 4 18m18-10q-9 7-10 18M62 35q8 1 12 7m47 2q3-7 11-9" stroke="#ca9e79" stroke-width="3.6"/>
+<path d="M43 47q9-12 22-9m65-2q11-4 20 6" stroke="#34282b" stroke-width="5.3"/>
+<path d="M25 98l3 10m4-5 3 8m127 1 5-13m-11 13 2-5" stroke="#fff5dc" stroke-width="3.5"/>
+<g class="case-open">
+<path d="M38 59Q56 36 77 53Q90 62 85 78Q61 109 39 96Q25 83 38 59M110 76Q109 53 128 48C157 42 177 82 153 96Q133 107 110 76" fill="#76584a"/>
+<g class="mochi-eyes">
+<g fill="#fffdf7" stroke="#221e24" stroke-width="4">
+<ellipse cx="60" cy="74" rx="23" ry="24" transform="rotate(12 60 74)"/>
+<ellipse cx="136" cy="72" rx="23.4" ry="24" transform="rotate(-9 136 72)"/>
+</g>
+<g class="pupils" fill="#1b191e">
+<ellipse cx="55" cy="76" rx="17.2" ry="19.4"/><ellipse cx="131" cy="74" rx="17.4" ry="19.5"/>
+<path fill="#fffdf8" d="M63 61q7 3 2 10q-8 5-8-2q1-5 6-8M139 59q9 5 2 11q-6 4-7-1q-1-6 5-10"/>
+</g>
+</g></g>
+<g class="case-solved" stroke="#211d23">
+<path d="M35 78Q55 50 79 78M115 77Q137 49 159 75" stroke-width="7"/>
+<path d="M33 65q9-3 19 1m90-2q8-4 17-3" stroke-width="4"/>
+<path d="M35 91l-3 6m11-5-3 6m115-9-2 6m10-6-2 6" stroke="#f1835e" stroke-width="4"/>
+</g>
+<!-- Little pink tongue -->
+<path d="M96 72C72 72 61 89 51 103C28 136 65 142 84 143C116 149 160 139 145 107Q123 69 96 72Z" fill="#493b3b" stroke="#292128" stroke-width="3.1"/>
+<path d="M58 117Q76 132 99 111Q125 132 138 111Q131 147 99 145Q70 144 58 117Z" fill="#332c30"/>
+<g class="tongue">
+<path d="M86 120Q89 143 102 144C119 144 120 127 117 119L99 110Z" fill="#ff8055" stroke="#211c22" stroke-width="3.5"/>
+<path d="M101 118q4 6 3 13" stroke="#c5523e" stroke-width="3.1"/>
+</g>
+<path d="M98 94l1 16Q69 138 57 116M99 110Q129 132 139 111" stroke="#1b191f" stroke-width="4.6"/>
+<path d="M97 78C79 78 75 93 82 96Q86 99 89 95Q85 90 90 89Q93 101 98 102Q104 100 106 90Q110 89 107 95Q114 100 115 92C116 84 106 78 97 78Z" fill="#18161a"/>
+<path d="M92 83q5-2 10 0" stroke="#766764" stroke-width="2.8"/>
+<path d="M70 101h.2m8 5h.2m-11 3h.2m51-7h.1m9-5h.1m0 9h.1" stroke="#211b20" stroke-width="4.5"/>
+</g></g>
+<!-- Mochi's paw on the edge of the report -->
+<path d="M275 251Q272 229 291 223Q308 211 324 224Q343 224 345 251" fill="#f8dcb8" stroke="#34292a" stroke-width="3.5"/>
+<path d="M295 236q-3 3-3 15m28-15q4 4 4 14" stroke="#ab7b5d" stroke-width="3.3"/>
+<path d="M288 231l4-3m9-2 7-1m20 7 5 3" stroke="#fff8e9" stroke-width="3.4"/>
+<!-- Luna -->
+<path d="M29 256Q39 204 76 175L187 171Q229 190 250 255" fill="#222126" stroke="#17151b" stroke-width="4"/>
+<path d="M78 207Q173 238 202 193Q174 239 98 230Z" fill="#16151a"/>
+<path d="M203 216q-6 9-21 15m19-4-7 5m-66 10-15-5m109-14 4 6" stroke="#71686a" stroke-width="3.3"/>
+<g class="luna">
+<g transform="translate(9 63) rotate(-7 110 92)">
+<path d="M21 94Q25 47 44 30Q63 4 112 4Q190 3 197 88C210 145 161 165 108 164C53 165 11 142 21 94Z" fill="#211f26" stroke="#17151b" stroke-width="3.5"/>
+<path d="M64 20Q78 13 64 8Q44 0 29 17L6 35Q-3 45 3 58Q5 60 13 79C17 91 32 85 42 66Q51 53 52 41Z" fill="#2f2e34" stroke="#16151b" stroke-width="3"/>
+<path d="M152 21Q141 7 163 5Q177 4 195 23Q220 35 218 51Q211 64 208 73Q205 84 194 81Q180 75 173 50Q162 19 152 21Z" fill="#302f35" stroke="#17151c" stroke-width="3"/>
+<path d="M60 17C47 13 44 52 34 61M156 17Q165 14 173 40Q181 65 194 74" stroke="#736b6f" stroke-width="3.4"/>
+<path d="M93 34q8 7 10 15m4-24q-4 8 1 22m14-15q-7 6-8 16m-15 8-8 9m28-9q6 4 8 9" stroke="#655e64" stroke-width="3.3"/>
+<path d="M66 42Q62 33 58 35m-1 10-5-5m-2 9-4-3m99-6q2-7 5-7m2 9q3-6 7-6m0 9q4-5 6-4" stroke="#e8d4cb" stroke-width="3.9"/>
+<path fill="#49474e" d="M126 66C130 40 163 33 178 67Q191 103 151 104Q116 93 126 66Z"/>
+<path fill="#211e26" d="M133 65Q144 43 162 55Q185 65 169 88L130 90Z"/>
+<g class="case-open">
+<g class="luna-eye">
+<path d="M168 61q10 4 14-3m-11 11q11 4 16-3" stroke="#e5d1c6" stroke-width="4"/>
+<ellipse cx="153" cy="77" rx="24" ry="22.5" stroke="#131217" stroke-width="4" fill="#fffef9"/>
+<g class="pupils">
+<ellipse cx="147" cy="76" rx="17.3" ry="19" fill="#19181d"/>
+<circle cx="154" cy="67" r="4.6" fill="#fffef7"/>
+</g>
+</g>
+</g>
+<g class="case-solved">
+<path d="M133 79Q156 57 175 78Q181 79 185 74" stroke="#16151b" stroke-width="6.4"/>
+<path d="M167 70q5 0 10-6m-3 10q6 0 10-5" stroke="#f3d5c3" stroke-width="3.6"/>
+</g>
+<path d="M184 98q1 7-2 13m7-21 1 7" stroke="#dbc6bd" stroke-width="3.4"/>
+<path d="M178 119q-2 5-7 7m-15 15-8 3m-114-34 3 7" stroke="#84797a" stroke-width="3.2"/>
+<path d="M93 64Q77 34 54 51Q30 69 47 96Q63 114 89 95Z" fill="#49474e"/>
+<g class="luna-eye">
+<path d="M48 61Q40 61 37 57m8 12q-9 1-13-4" stroke="#e5d1c6" stroke-width="4"/>
+<ellipse cx="66" cy="77" rx="24.5" ry="22.5" stroke="#131217" stroke-width="4" fill="#fffef9"/>
+<g class="pupils"><ellipse cx="60" cy="76" rx="17.3" ry="18.9" fill="#19181d"/>
+<circle cx="67" cy="67" r="4.6" fill="#fffef7"/></g></g>
+<!-- Soft muzzle and nose -->
+<path d="M77 130Q109 170 144 128L126 93Z" fill="#38363e"/>
+<path d="M109 65Q130 64 151 93C180 126 147 156 125 134L110 117L94 135C72 156 39 128 67 92Q88 64 109 65Z" fill="#58555b" stroke="#18161e" stroke-width="2.6"/>
+<path class="case-open" d="M110 97L110 116Q106 116 94 134Q88 141 80 142M110 116Q114 117 125 134Q131 141 139 142" stroke="#19171c" stroke-width="3.4"/>
+<g class="case-solved">
+<path d="M110 97L110 114Q87 137 75 122M110 114Q137 135 146 119" stroke="#19171c" stroke-width="4"/>
+</g>
+<path d="M91 85C93 68 127 68 129 84Q131 94 123 93Q120 92 122 88Q117 85 118 92Q120 98 110 100Q100 99 102 92Q103 85 98 88Q100 94 95 93Q90 92 91 85Z" fill="#151419"/>
+<path d="M104 78q5-1 11 0" stroke="#908b90" stroke-width="3"/>
+<path d="M85 99h.1m6 7h.1m-14 1h.1m6 7h.1m51-16h.1m-6 7h.1m14 0h.1m-6 8h.1" stroke="#1b1920" stroke-width="4.3"/>
+</g></g>
+<g transform="translate(20 172) rotate(-8 36 57)">
+<path d="M4 12L12 88H62L69 12Z" fill="#fffdf7" stroke="#1e1920" stroke-width="4"/>
+<path d="M8 33H66L62 72H11Z" fill="#ffda38" stroke="#1e1920" stroke-width="3.4"/>
+<path d="M-2 13V5H4L8-3H65L70 5H74V13Z" fill="#29242a" stroke="#1e1920" stroke-width="3.5"/>
+<path d="M5 5H44" stroke="#6e646b" stroke-width="3"/>
+<path d="M37 65C26 58 18 49 26 44Q32 41 37 48Q44 39 49 46Q53 53 37 65Z" fill="#221f27"/>
+</g>
+<path d="M8 257Q-4 222 14 215Q30 210 36 225Q48 239 31 254" fill="#302f35" stroke="#17151c" stroke-width="3.8"/>
+<path d="M11 225q6-4 11 0m-13 10q5-3 12 0" stroke="#8a7e81" stroke-width="3"/>
+<!-- Hand-drawn marks -->
+<g class="case-open">
+<path d="M33 63L22 53m25 3-3-18M21 78 8 74" stroke="#262329" stroke-width="5.5"/>
+<path d="M109 19q0 15 15 17-15 1-15 16-2-15-16-16 14-1 16-17Z" fill="#fffdf5"/>
+<path d="M144 13q-1 8-8 10 8 1 8 10 1-9 9-10-7-1-9-10Z" fill="#fffdf5"/>
+</g>
+<g class="case-solved">
+<g class="cheer">
+<path d="M117 51C107 44 79 34 88 19Q96 7 110 23C116-2 147 8 130 32Z" fill="#f76540" stroke="#241f25" stroke-width="3.5"/>
+<path d="M51 19q0 17 17 20-17 2-17 20-3-18-19-20 16-2 19-20ZM16 55q0 9 11 11-11 1-11 11-2-10-11-11 9-1 11-11Z" fill="#fff"/>
+<path d="M148 45l13-5m-15-9 7-8" stroke="#241f25" stroke-width="4.5"/>
+</g>
+</g>
+</svg>
+</div>
+
+<span class="title">Сумма чека</span>
+<label class="price" for="p999">999 ₽</label>
+<label class="price" for="p1000">1 000 ₽</label>
+<label class="price" for="p2000">2 000 ₽</label>
+<label class="toggle" for="swap"><span aria-hidden="true"></span>Поменять условия местами</label>
+<div class="program" aria-live="polite" aria-atomic="true">
+<section class="scenario amount999order0" data-amount="999" data-swap="0" data-discount="0" aria-label="Чек на 999 рублей">
+<div class="editor" aria-label="Код на языке 1С">
+<div class="line l1" data-n="1"><code>Сумма <i>=</i> <u>999</u><i>;</i></code></div>
+<div class="line l2 false" data-n="2"><code><b>Если</b> Сумма <i>&gt;=</i> <u>2000</u> <b>Тогда</b></code><span class="flag" data-short="×">Ложь</span></div>
+<div class="line l3 unused" data-n="3"><code>    Скидка <i>=</i> <span class="str">"10%"</span><i>;</i></code></div>
+<div class="line l4 false" data-n="4"><code><b>ИначеЕсли</b> Сумма <i>&gt;=</i> <u>1000</u> <b>Тогда</b></code><span class="flag" data-short="×">Ложь</span></div>
+<div class="line l5 unused" data-n="5"><code>    Скидка <i>=</i> <span class="str">"5%"</span><i>;</i></code></div>
+<div class="line l6 fallback" data-n="6"><code><b>Иначе</b></code></div>
+<div class="line l7 chosen" data-n="7"><code>    Скидка <i>=</i> <span class="str">"0%"</span><i>;</i></code></div>
+<div class="line l8" data-n="8"><code><b>КонецЕсли</b><i>;</i></code></div>
+<div class="line l9" data-n="9"><code>Сообщить<i>(</i>Скидка<i>);</i></code><span class="out">0%</span></div>
+</div>
+<div class="note n1"><strong>Какую скидку получит Мочи?</strong><p>Сумма чека — 999 ₽. Предскажите результат и нажмите «Начать».</p></div>
+<div class="note n2"><strong>Первая проверка — Ложь</strong><p>999 меньше 2 000. Пропускаем строку 3 и проверяем условие «ИначеЕсли».</p></div>
+<div class="note n3"><strong>Сработала ветка «Иначе»</strong><p>Обе проверки дали ложь. У «Иначе» нет условия, поэтому выполняется строка 7.</p></div>
+<div class="note n4"><strong>На экране появится «0%»</strong><p>Скидки нет. Выберите 1 000 ₽ и посмотрите, какая ветка сработает на границе.</p></div>
+</section>
+<section class="scenario amount999order1" data-amount="999" data-swap="1" data-discount="0" aria-label="Чек на 999 рублей">
+<div class="editor" aria-label="Код на языке 1С">
+<div class="line l1" data-n="1"><code>Сумма <i>=</i> <u>999</u><i>;</i></code></div>
+<div class="line l2 false" data-n="2"><code><b>Если</b> Сумма <i>&gt;=</i> <u>1000</u> <b>Тогда</b></code><span class="flag" data-short="×">Ложь</span></div>
+<div class="line l3 unused" data-n="3"><code>    Скидка <i>=</i> <span class="str">"5%"</span><i>;</i></code></div>
+<div class="line l4 false" data-n="4"><code><b>ИначеЕсли</b> Сумма <i>&gt;=</i> <u>2000</u> <b>Тогда</b></code><span class="flag" data-short="×">Ложь</span></div>
+<div class="line l5 unused" data-n="5"><code>    Скидка <i>=</i> <span class="str">"10%"</span><i>;</i></code></div>
+<div class="line l6 fallback" data-n="6"><code><b>Иначе</b></code></div>
+<div class="line l7 chosen" data-n="7"><code>    Скидка <i>=</i> <span class="str">"0%"</span><i>;</i></code></div>
+<div class="line l8" data-n="8"><code><b>КонецЕсли</b><i>;</i></code></div>
+<div class="line l9" data-n="9"><code>Сообщить<i>(</i>Скидка<i>);</i></code><span class="out">0%</span></div>
+</div>
+<div class="note n1"><strong>Какую скидку получит Мочи?</strong><p>Сумма чека — 999 ₽. Предскажите результат и нажмите «Начать».</p></div>
+<div class="note n2"><strong>Первая проверка — Ложь</strong><p>999 меньше 1 000. Пропускаем строку 3 и проверяем условие «ИначеЕсли».</p></div>
+<div class="note n3"><strong>Сработала ветка «Иначе»</strong><p>Обе проверки дали ложь. У «Иначе» нет условия, поэтому выполняется строка 7.</p></div>
+<div class="note n4"><strong>На экране появится «0%»</strong><p>Скидки нет. Выберите 1 000 ₽ и посмотрите, какая ветка сработает на границе.</p></div>
+</section>
+<section class="scenario amount1000order0" data-amount="1000" data-swap="0" data-discount="5" aria-label="Чек на 1 000 рублей">
+<div class="editor" aria-label="Код на языке 1С">
+<div class="line l1" data-n="1"><code>Сумма <i>=</i> <u>1000</u><i>;</i></code></div>
+<div class="line l2 false" data-n="2"><code><b>Если</b> Сумма <i>&gt;=</i> <u>2000</u> <b>Тогда</b></code><span class="flag" data-short="×">Ложь</span></div>
+<div class="line l3 unused" data-n="3"><code>    Скидка <i>=</i> <span class="str">"10%"</span><i>;</i></code></div>
+<div class="line l4 true" data-n="4"><code><b>ИначеЕсли</b> Сумма <i>&gt;=</i> <u>1000</u> <b>Тогда</b></code><span class="flag" data-short="✓">Истина</span></div>
+<div class="line l5 chosen" data-n="5"><code>    Скидка <i>=</i> <span class="str">"5%"</span><i>;</i></code></div>
+<div class="line l6 unused" data-n="6"><code><b>Иначе</b></code></div>
+<div class="line l7 unused" data-n="7"><code>    Скидка <i>=</i> <span class="str">"0%"</span><i>;</i></code></div>
+<div class="line l8" data-n="8"><code><b>КонецЕсли</b><i>;</i></code></div>
+<div class="line l9" data-n="9"><code>Сообщить<i>(</i>Скидка<i>);</i></code><span class="out">5%</span></div>
+</div>
+<div class="note n1"><strong>Какую скидку получит Мочи?</strong><p>Сумма чека — 1 000 ₽. Предскажите результат и нажмите «Начать».</p></div>
+<div class="note n2"><strong>Первая проверка — Ложь</strong><p>1 000 меньше 2 000. Пропускаем строку 3 и проверяем условие «ИначеЕсли».</p></div>
+<div class="note n3"><strong>Сработала ветка «ИначеЕсли»</strong><p>1 000 ≥ 1 000. Равенство тоже подходит, поэтому скидка составит 5%.</p></div>
+<div class="note n4"><strong>На экране появится «5%»</strong><p>Теперь выберите 2 000 ₽ и поменяйте условия местами. Посмотрите, как изменится скидка.</p></div>
+</section>
+<section class="scenario amount1000order1" data-amount="1000" data-swap="1" data-discount="5" aria-label="Чек на 1 000 рублей">
+<div class="editor" aria-label="Код на языке 1С">
+<div class="line l1" data-n="1"><code>Сумма <i>=</i> <u>1000</u><i>;</i></code></div>
+<div class="line l2 true" data-n="2"><code><b>Если</b> Сумма <i>&gt;=</i> <u>1000</u> <b>Тогда</b></code><span class="flag" data-short="✓">Истина</span></div>
+<div class="line l3 chosen" data-n="3"><code>    Скидка <i>=</i> <span class="str">"5%"</span><i>;</i></code></div>
+<div class="line l4 skip unused" data-n="4"><code><b>ИначеЕсли</b> Сумма <i>&gt;=</i> <u>2000</u> <b>Тогда</b></code><span class="flag" data-short="–">Пропуск</span></div>
+<div class="line l5 unused" data-n="5"><code>    Скидка <i>=</i> <span class="str">"10%"</span><i>;</i></code></div>
+<div class="line l6 unused" data-n="6"><code><b>Иначе</b></code></div>
+<div class="line l7 unused" data-n="7"><code>    Скидка <i>=</i> <span class="str">"0%"</span><i>;</i></code></div>
+<div class="line l8" data-n="8"><code><b>КонецЕсли</b><i>;</i></code></div>
+<div class="line l9" data-n="9"><code>Сообщить<i>(</i>Скидка<i>);</i></code><span class="out">5%</span></div>
+</div>
+<div class="note n1"><strong>Какую скидку получит Мочи?</strong><p>Сумма чека — 1 000 ₽. Предскажите результат и нажмите «Начать».</p></div>
+<div class="note n2"><strong>Первая проверка — Истина</strong><p>1 000 ≥ 1 000. Условие выполнено. Переходим к строке 3.</p></div>
+<div class="note n3"><strong>Сработала ветка «Если»</strong><p>В переменную Скидка записываем «5%». Проверку на строке 4 пропускаем.</p></div>
+<div class="note n4"><strong>На экране появится «5%»</strong><p>Теперь выберите 2 000 ₽ и поменяйте условия местами. Посмотрите, как изменится скидка.</p></div>
+</section>
+<section class="scenario amount2000order0" data-amount="2000" data-swap="0" data-discount="10" aria-label="Чек на 2 000 рублей">
+<div class="editor" aria-label="Код на языке 1С">
+<div class="line l1" data-n="1"><code>Сумма <i>=</i> <u>2000</u><i>;</i></code></div>
+<div class="line l2 true" data-n="2"><code><b>Если</b> Сумма <i>&gt;=</i> <u>2000</u> <b>Тогда</b></code><span class="flag" data-short="✓">Истина</span></div>
+<div class="line l3 chosen" data-n="3"><code>    Скидка <i>=</i> <span class="str">"10%"</span><i>;</i></code></div>
+<div class="line l4 skip unused" data-n="4"><code><b>ИначеЕсли</b> Сумма <i>&gt;=</i> <u>1000</u> <b>Тогда</b></code><span class="flag" data-short="–">Пропуск</span></div>
+<div class="line l5 unused" data-n="5"><code>    Скидка <i>=</i> <span class="str">"5%"</span><i>;</i></code></div>
+<div class="line l6 unused" data-n="6"><code><b>Иначе</b></code></div>
+<div class="line l7 unused" data-n="7"><code>    Скидка <i>=</i> <span class="str">"0%"</span><i>;</i></code></div>
+<div class="line l8" data-n="8"><code><b>КонецЕсли</b><i>;</i></code></div>
+<div class="line l9" data-n="9"><code>Сообщить<i>(</i>Скидка<i>);</i></code><span class="out">10%</span></div>
+</div>
+<div class="note n1"><strong>Какую скидку получит Мочи?</strong><p>Сумма чека — 2 000 ₽. Предскажите результат и нажмите «Начать».</p></div>
+<div class="note n2"><strong>Первая проверка — Истина</strong><p>2 000 ≥ 2 000. Условие выполнено. Переходим к строке 3.</p></div>
+<div class="note n3"><strong>Сработала ветка «Если»</strong><p>В переменную Скидка записываем «10%». Проверку на строке 4 пропускаем.</p></div>
+<div class="note n4"><strong>На экране появится «10%»</strong><p>Оба условия подходят. 1С выбрала первое и пропустила второе. Поменяйте их местами и сравните результат.</p></div>
+</section>
+<section class="scenario amount2000order1" data-amount="2000" data-swap="1" data-discount="5" aria-label="Чек на 2 000 рублей">
+<div class="editor" aria-label="Код на языке 1С">
+<div class="line l1" data-n="1"><code>Сумма <i>=</i> <u>2000</u><i>;</i></code></div>
+<div class="line l2 true" data-n="2"><code><b>Если</b> Сумма <i>&gt;=</i> <u>1000</u> <b>Тогда</b></code><span class="flag" data-short="✓">Истина</span></div>
+<div class="line l3 chosen" data-n="3"><code>    Скидка <i>=</i> <span class="str">"5%"</span><i>;</i></code></div>
+<div class="line l4 skip unused" data-n="4"><code><b>ИначеЕсли</b> Сумма <i>&gt;=</i> <u>2000</u> <b>Тогда</b></code><span class="flag" data-short="–">Пропуск</span></div>
+<div class="line l5 unused" data-n="5"><code>    Скидка <i>=</i> <span class="str">"10%"</span><i>;</i></code></div>
+<div class="line l6 unused" data-n="6"><code><b>Иначе</b></code></div>
+<div class="line l7 unused" data-n="7"><code>    Скидка <i>=</i> <span class="str">"0%"</span><i>;</i></code></div>
+<div class="line l8" data-n="8"><code><b>КонецЕсли</b><i>;</i></code></div>
+<div class="line l9" data-n="9"><code>Сообщить<i>(</i>Скидка<i>);</i></code><span class="out">5%</span></div>
+</div>
+<div class="note n1"><strong>Какую скидку получит Мочи?</strong><p>Сумма чека — 2 000 ₽. Предскажите результат и нажмите «Начать».</p></div>
+<div class="note n2"><strong>Первая проверка — Истина</strong><p>2 000 ≥ 1 000. Условие выполнено. Переходим к строке 3.</p></div>
+<div class="note n3"><strong>Сработала ветка «Если»</strong><p>В переменную Скидка записываем «5%». Проверку на строке 4 пропускаем.</p></div>
+<div class="note n4 warn"><strong>Почему всего 5%?</strong><p>Сначала проверили порог 1 000 ₽. Теперь скидку 10% нельзя получить ни при какой сумме.</p></div>
+</section>
+</div>
+<label class="tick" for="s1">1</label>
+<label class="tick" for="s2">2</label>
+<label class="tick" for="s3">3</label>
+<label class="tick" for="s4">4</label>
+<label class="next" for="s2">Начать <span>→</span></label>
+<label class="next" for="s3">Дальше <span>→</span></label>
+<label class="next" for="s4">Итог <span>→</span></label>
+<label class="next" for="s1">Сначала <span>↺</span></label>
+</main>
+</body>
+</html>
